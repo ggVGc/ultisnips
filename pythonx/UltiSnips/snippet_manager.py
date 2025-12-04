@@ -23,6 +23,9 @@ from UltiSnips.snippet.source import (
     find_all_snippet_files,
     find_snippet_files,
 )
+from UltiSnips.snippet.source.file.discovery import (
+    find_all_snippet_files_for_filetype,
+)
 from UltiSnips.snippet.source.file.common import (
     normalize_file_path,
 )
@@ -926,7 +929,7 @@ class SnippetManager:
 
         if bang:
             for ft in filetypes:
-                potentials.update(find_all_snippet_files(ft))
+                potentials.update(find_all_snippet_files_for_filetype(ft))
         else:
             if not potentials:
                 _show_user_warning(
